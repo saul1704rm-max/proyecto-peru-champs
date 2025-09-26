@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Conciencia — Agua y Tú</title>
+<meta name="description" content="Página de concientización sobre el agua: consumo responsable, datos, consecuencias y microacciones para cuidarla." />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#e0f7fa;--card:#ffffff;--text:#004d40;--muted:#00695c;
+  --accent:#00bfa5;--accent-dark:#00796b;--accent-blue:#0288d1;
+  --glass: rgba(255,255,255,0.7);--maxw:1200px;--radius:12px;
+}
+[data-theme="dark"]{
+  --bg:#00251a;--card:#00332b;--text:#e0f7fa;--muted:#80cbc4;--glass: rgba(255,255,255,0.03);
+}
+*{box-sizing:border-box} html,body{height:100%} body{
+  margin:0;font-family:'Poppins',system-ui,Arial; background:linear-gradient(180deg,var(--bg),#b2dfdb 70%); color:var(--text);
+  line-height:1.45; transition:background .3s,color .3s; -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:20px;}
+header.site-header{display:flex;align-items:center;justify-content:space-between;padding:18px 0;position:sticky;top:0;backdrop-filter: blur(6px);z-index:100;background:var(--bg);}
+.brand{display:flex;gap:12px;align-items:center}
+.logo{width:56px;height:56px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-dark));display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:20px;box-shadow:0 8px 24px rgba(0,191,165,0.12)}
+.brand h1{font-size:1.1rem;margin:0}
+.nav {display:flex;gap:12px;align-items:center}
+.nav a{color:var(--muted);text-decoration:none;font-weight:600;padding:8px 10px;border-radius:8px}
+.nav a:hover{background:var(--glass);color:var(--text)}
+.theme-toggle{background:transparent;border:1px solid rgba(0,0,0,0.06);padding:8px;border-radius:10px;cursor:pointer;font-weight:700}
+[data-theme="dark"] .theme-toggle{border:1px solid rgba(255,255,255,0.04)}
+.hero{display:grid;grid-template-columns:420px 1fr;gap:26px;align-items:center;padding:28px 0}
+.hero .copy h2{font-size:2.2rem;margin:0 0 12px}
+.hero .copy p{color:var(--muted);margin:0 0 18px;font-size:1.05rem}
+.cta-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.btn{background:var(--accent);color:#fff;padding:10px 16px;border-radius:999px;border:none;cursor:pointer;font-weight:700;box-shadow:0 8px 20px rgba(0,191,165,0.12);transition:.2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(0,191,165,0.18);}
+.btn.secondary{background:transparent;color:var(--accent-dark);border:2px solid var(--accent-dark)}
+.visual{border-radius:var(--radius);overflow:hidden;box-shadow:0 14px 40px rgba(0,0,0,0.08)}
+.visual img{display:block;width:100%;height:100%;object-fit:cover}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:18px}
+.card{background:var(--card);padding:16px;border-radius:12px;box-shadow:0 8px 20px rgba(16,24,40,0.05);border:1px solid rgba(0,0,0,0.04);transition:transform .2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 14px 28px rgba(0,0,0,0.12);}
+[data-theme="dark"] .card{box-shadow:0 6px 18px rgba(0,0,0,0.12);border:1px solid rgba(255,255,255,0.03)}
+.stat-num{font-size:1.6rem;font-weight:800;color:var(--accent-dark)}
+.muted{color:var(--muted);font-size:.95rem}
+.hidden{opacity:0;transform:translateY(12px);transition:opacity .45s, transform .45s}
+.reveal{opacity:1;transform:none}
+.actions-list{display:flex;flex-direction:column;gap:10px}
+.action-item{display:flex;gap:12px;align-items:flex-start}
+.dot{width:36px;height:36px;border-radius:8px;background:linear-gradient(135deg,var(--accent),var(--accent-dark));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+.timeline{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.timeline .item{display:flex;justify-content:space-between;align-items:center;padding:10px;border-radius:10px;background:linear-gradient(90deg,#e0f7fa,#b2dfdb);border:1px solid rgba(0,0,0,0.03)}
+[data-theme="dark"] .timeline .item{background:linear-gradient(90deg,rgba(255,255,255,0.02),rgba(255,255,255,0.03))}
+.bar{height:10px;border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--accent-blue));flex:1;margin-left:12px;margin-right:12px;transition:width .6s ease;}
+footer{margin-top:28px;padding:22px;border-radius:12px;background:linear-gradient(90deg,var(--accent-dark),var(--accent));color:#fff;text-align:center}
+@media(max-width:900px){ .hero{grid-template-columns:1fr} }
+@media(max-width:520px){ .brand h1{display:none} .nav{display:none} .hero{gap:12px} .visual{height:220px} }
+</style>
+</head>
+<body>
+
+<header class="wrap site-header">
+  <div class="brand">
+    <div class="logo">A</div>
+    <div><h1>Conciencia — Agua y Tú</h1><div style="font-size:.83rem;color:var(--muted)">Información completa sobre el agua</div></div>
+  </div>
+  <nav class="nav">
+    <a href="#problema">Problema</a>
+    <a href="#acciones">Acciones</a>
+    <a href="#impacto">Impacto</a>
+    <a href="#curiosidades">Curiosidades</a>
+    <button class="theme-toggle" id="themeToggle">🌙</button>
+  </nav>
+</header>
+
+<main class="wrap">
+
+<!-- HERO -->
+<section class="hero">
+  <aside class="visual">
+    <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1400&q=60" alt="Agua limpia" loading="lazy">
+  </aside>
+  <div class="copy">
+    <h2>El agua es vida, ¡protéjala!</h2>
+    <p>Cada gota cuenta. Descubre cómo pequeñas acciones pueden ahorrar miles de litros y proteger nuestro planeta.</p>
+    <div class="cta-row">
+      <button class="btn" onclick="document.getElementById('acciones').scrollIntoView({behavior:'smooth'})">Ver acciones</button>
+      <button class="btn secondary" onclick="document.getElementById('impacto').scrollIntoView({behavior:'smooth'})">Calcula tu impacto</button>
+    </div>
+    <div class="grid">
+      <div class="card hidden" data-reveal>
+        <div class="muted">Consumo promedio diario</div>
+        <div class="stat-num" data-target="120">0</div>
+        <div class="muted">Litros por persona</div>
+      </div>
+      <div class="card hidden" data-reveal>
+        <div class="muted">Ahorro potencial anual</div>
+        <div class="stat-num" data-target="45000">0</div>
+        <div class="muted">Litros con microacciones</div>
+      </div>
+      <div class="card hidden" data-reveal>
+        <div class="muted">Número de microacciones</div>
+        <div class="stat-num" data-target="15">0</div>
+        <div class="muted">Pequeñas acciones de gran impacto</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EL PROBLEMA -->
+<section id="problema" style="margin-top:18px">
+  <h2>El problema del agua</h2>
+  <div class="timeline">
+    <div class="item"><strong>Agua potable</strong><div class="bar" style="width:30%"></div><span>30% disponibilidad global</span></div>
+    <div class="item"><strong>Desperdicio diario</strong><div class="bar" style="width:25%"></div><span>≈25% del agua disponible se pierde</span></div>
+    <div class="item"><strong>Proyecciones 2050</strong><div class="bar" style="width:50%"></div><span>≈50% población bajo estrés hídrico</span></div>
+  </div>
+  <div class="grid" style="margin-top:18px">
+    <div class="card hidden" data-reveal>
+      <h4>Escasez mundial</h4>
+      <p class="muted">Más de 2.2 mil millones de personas carecen de acceso a agua potable segura.</p>
+    </div>
+    <div class="card hidden" data-reveal>
+      <h4>Contaminación</h4>
+      <p class="muted">Ríos y lagos se contaminan por químicos, plásticos y desechos industriales.</p>
+    </div>
+    <div class="card hidden" data-reveal>
+      <h4>Impacto en ecosistemas</h4>
+      <p class="muted">Flora y fauna acuática sufren pérdidas masivas debido a la contaminación y la extracción excesiva.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ACCIONES -->
+<section id="acciones" style="margin-top:18px">
+  <h2>Microacciones efectivas</h2>
+  <div class="grid">
+    <div class="card hidden" data-reveal>
+      <h4>Reducir consumo</h4>
+      <div class="actions-list">
+        <div class="action-item"><div class="dot">1</div><div>Cierra grifos mientras te cepillas los dientes</div></div>
+        <div class="action-item"><div class="dot">2</div><div>Toma duchas cortas de máximo 5 minutos</div></div>
+        <div class="action-item"><div class="dot">3</div><div>Repara fugas de agua en casa</div></div>
+        <div class="action-item"><div class="dot">4</div><div>Instala aireadores en grifos y duchas</div></div>
+      </div>
+    </div>
+    <div class="card hidden" data-reveal>
+      <h4>Reutilizar</h4>
+      <div class="actions-list">
+        <div class="action-item"><div class="dot">5</div><div>Usa agua de lluvia para regar plantas</div></div>
+        <div class="action-item"><div class="dot">6</div><div>Reutiliza agua de cocción de verduras</div></div>
+        <div class="action-item"><div class="dot">7</div><div>Recoge agua de lavadora para limpieza</div></div>
+      </div>
+    </div>
+    <div class="card hidden" data-reveal>
+      <h4>Conciencia social</h4>
+      <div class="actions-list">
+        <div class="action-item"><div class="dot">8</div><div>Involucra a amigos y familiares en microacciones</div></div>
+        <div class="action-item"><div class="dot">9</div><div>Comparte información en redes sociales sobre ahorro de agua</div></div>
+        <div class="action-item"><div class="dot">10</div><div>Participa en campañas locales de concientización</div></div>
+      </div>
+    </div>
+    <div class="card hidden" data-reveal>
+      <h4>Reciclaje y cuidado ambiental</h4>
+      <div class="actions-list">
+        <div class="action-item"><div class="dot">11</div><div>No viertas químicos en ríos ni desagües</div></div>
+        <div class="action-item"><div class="dot">12</div><div>Participa en limpieza de ríos o playas</div></div>
+        <div class="action-item"><div class="dot">13</div><div>Evita productos que contaminan cursos de agua</div></div>
+      </div>
+    </div>
+    <div class="card hidden" data-reveal>
+      <h4>Hábitos sostenibles</h4>
+      <div class="actions-list">
+        <div class="action-item"><div class="dot">14</div><div>Usa lavadoras y lavavajillas solo con carga completa</div></div>
+        <div class="action-item"><div class="dot">15</div><div>Planta vegetación que requiera menos riego</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACTO Y CALCULADORA -->
+<section id="impacto" style="margin-top:18px;padding-bottom:12px">
+  <h2>Calcula tu impacto</h2>
+  <div class="card" style="margin-top:12px;display:flex;flex-direction:column;gap:12px;align-items:flex-start">
+    <div class="calc-wrap" role="form" aria-label="Calculadora de impacto">
+      <label for="l_week" class="muted">Litros de agua ahorrados por semana</label>
+      <input id="l_week" type="number" min="0" value="0" aria-describedby="calcHelp" />
+      <button class="btn" id="calcBtn">Calcular</button>
+      <div id="calcResult" class="result muted" aria-live="polite"></div>
+    </div>
+    <div id="calcHelp" class="muted">Estimación: 1 acción ≈ 10 L de agua ahorrados (valor ilustrativo).</div>
+  </div>
+</section>
+
+<!-- CURIOSIDADES -->
+<section id="curiosidades" style="margin-top:18px">
+  <h2>Curiosidades del agua</h2>
+  <div class="grid">
+    <div class="card hidden" data-reveal>
+      <h4>Dato 1</h4>
+      <p class="muted">El 97% del agua del planeta es salada, solo 3% es dulce y apta para consumo humano.</p>
+    </div>
+    <div class="card hidden" data-reveal>
+      <h4>Dato 2</h4>
+      <p class="muted">Una familia promedio usa 300 litros de agua por día en actividades domésticas.</p>
+    </div>
+    <div class="card hidden" data-reveal>
+      <h4>Dato 3</h4>
+      <p class="muted">Se necesitan 140 litros de agua para producir una taza de café.</p>
+    </div>
+    <div class="card hidden" data-reveal>
+      <h4>Dato 4</h4>
+      <p class="muted">Reciclar papel reduce el consumo de agua en un 50% comparado con producir papel nuevo.</p>
+    </div>
+    <div class="card hidden" data-reveal>
+      <h4>Dato 5</h4>
+      <p class="muted">Cada litro de leche requiere aproximadamente 1000 litros de agua para producirse.</p>
+    </div>
+    <div class="card hidden" data-reveal>
+      <h4>Dato 6</h4>
+      <p class="muted">El agua puede permanecer congelada en glaciares durante miles de años.</p>
+    </div>
+    <div class="card hidden" data-reveal>
+      <h4>Dato 7</h4>
+      <p class="muted">Solo 0.007% del agua del planeta está disponible como agua dulce líquida superficial.</p>
+    </div>
+    <div class="card hidden" data-reveal>
+      <h4>Dato 8</h4>
+      <p class="muted">El consumo excesivo de agua puede contribuir a la desertificación en ciertas regiones.</p>
+    </div>
+    <div class="card hidden" data-reveal>
+      <h4>Dato 9</h4>
+      <p class="muted">El agua subterránea alimenta ríos y lagos, siendo vital para ecosistemas y agricultura.</p>
+    </div>
+    <div class="card hidden" data-reveal>
+      <h4>Dato 10</h4>
+      <p class="muted">Reducir una ducha diaria en 5 minutos puede ahorrar hasta 12,000 litros de agua al año por persona.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="wrap">
+  <div style="max-width:var(--maxw);margin:0 auto;padding:18px;border-radius:10px;background:linear-gradient(90deg,var(--accent-dark),var(--accent));color:white;text-align:center">
+    <div style="font-weight:700;font-size:1.05rem">Conciencia — Agua y Tú</div>
+    <div style="margin-top:6px">“Conciencia hoy, futuro mañana”</div>
+    <div style="margin-top:10px" class="muted" aria-hidden="true">© 2025 — Página informativa y educativa</div>
+  </div>
+</footer>
+
+<script>
+// tema oscuro
+const themeToggle=document.getElementById('themeToggle');
+themeToggle.addEventListener('click',()=>{
+  const cur=document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light';
+  const next=cur==='dark'?'light':'dark';
+  if(next==='dark') document.documentElement.setAttribute('data-theme','dark');
+  else document.documentElement.removeAttribute('data-theme');
+  themeToggle.textContent=next==='dark'?'☀️':'🌙';
+});
+// revelar elementos al scroll
+document.querySelectorAll('[data-reveal]').forEach(el=>{
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){e.target.classList.add('reveal');e.target.classList.remove('hidden');}
+    });
+  },{threshold:0.1});
+  obs.observe(el);
+});
+// contador de estadísticas
+document.querySelectorAll('[data-target]').forEach(el=>{
+  const target=Number(el.dataset.target)||0; let cur=0;
+  const step=Math.max(1,Math.round(target/80));
+  const id=setInterval(()=>{
+    cur+=step;
+    if(cur>=target){el.textContent=Intl.NumberFormat().format(target);clearInterval(id);}
+    else el.textContent=Intl.NumberFormat().format(cur);
+  },18);
+});
+// calculadora
+document.getElementById('calcBtn').addEventListener('click',()=>{
+  const liters=Math.max(0,Number(document.getElementById('l_week').value||0))*52;
+  document.getElementById('calcResult').textContent=`Ahorro anual aproximado: ${Intl.NumberFormat().format(liters)} L de agua`;
+});
+</script>
+
+</body>
+</html>

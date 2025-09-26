@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Conciencia — Basura y Tú</title>
+  <meta name="description" content="Página de concientización sobre la basura: datos, consecuencias y microacciones para reducir nuestro impacto." />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg: #fbfcfd;
+      --card: #ffffff;
+      --text: #0f1720;
+      --muted: #55606a;
+      --accent: #2ecc71;
+      --accent-dark: #27ae60;
+      --accent-blue: #0b63b8;
+      --glass: rgba(255,255,255,0.7);
+      --maxw: 1100px;
+      --radius: 12px;
+    }
+    [data-theme="dark"]{
+      --bg:#071019;
+      --card:#081221;
+      --text:#e6eef4;
+      --muted:#9aa6b2;
+      --glass: rgba(255,255,255,0.03);
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;font-family:'Poppins',system-ui,Arial; background:linear-gradient(180deg,var(--bg),#eaf7ef 70%); color:var(--text);
+      -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+      line-height:1.45; transition:background .2s,color .2s;
+    }
+
+    /* Container */
+    .wrap{max-width:var(--maxw);margin:0 auto;padding:20px;}
+
+    /* Header */
+    header.site-header{display:flex;align-items:center;justify-content:space-between;padding:18px 0;position:sticky;top:0;backdrop-filter: blur(6px);z-index:100}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{
+      width:56px;height:56px;border-radius:10px;flex:0 0 56px;background:linear-gradient(135deg,var(--accent),var(--accent-dark));
+      display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:20px;box-shadow:0 8px 24px rgba(39,174,96,0.12)
+    }
+    .brand h1{font-size:1.05rem;margin:0}
+    .nav {display:flex;gap:12px;align-items:center}
+    .nav a{color:var(--muted);text-decoration:none;font-weight:600;padding:8px 10px;border-radius:8px}
+    .nav a:hover{background:var(--glass);color:var(--text)}
+    .theme-toggle{background:transparent;border:1px solid rgba(0,0,0,0.06);padding:8px;border-radius:10px;cursor:pointer;font-weight:700}
+    [data-theme="dark"] .theme-toggle{border:1px solid rgba(255,255,255,0.04)}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:26px;align-items:center;padding:28px 0}
+    .hero .copy h2{font-size:2rem;margin:0 0 12px}
+    .hero .copy p{color:var(--muted);margin:0 0 18px}
+    .cta-row{display:flex;gap:12px;align-items:center}
+    .btn{background:var(--accent);color:#fff;padding:10px 16px;border-radius:999px;border:none;cursor:pointer;font-weight:700;box-shadow:0 8px 20px rgba(39,174,96,0.12)}
+    .btn.secondary{background:transparent;color:var(--accent-dark);border:2px solid var(--accent-dark)}
+    .visual{border-radius:var(--radius);overflow:hidden;box-shadow:0 14px 40px rgba(10,30,40,0.08)}
+    .visual img{display:block;width:100%;height:100%;object-fit:cover}
+
+    /* cards grid */
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:18px}
+
+    .card{background:var(--card);padding:16px;border-radius:12px;box-shadow:0 8px 20px rgba(16,24,40,0.05);border:1px solid rgba(0,0,0,0.04)}
+    [data-theme="dark"] .card{box-shadow:0 6px 18px rgba(0,0,0,0.12);border:1px solid rgba(255,255,255,0.03)}
+
+    .stat-num{font-size:1.6rem;font-weight:800;color:var(--accent-dark)}
+    .muted{color:var(--muted);font-size:.95rem}
+
+    /* degradacion timeline */
+    .timeline{display:flex;flex-direction:column;gap:10px}
+    .timeline .item{display:flex;justify-content:space-between;align-items:center;padding:10px;border-radius:10px;background:linear-gradient(90deg,#fff,#f6fff6);border:1px solid rgba(0,0,0,0.03)}
+    [data-theme="dark"] .timeline .item{background:linear-gradient(90deg,rgba(255,255,255,0.01),rgba(255,255,255,0.02))}
+    .bar{height:10px;border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--accent-blue));flex:1;margin-left:12px;margin-right:12px}
+
+    /* consequences */
+    .threecol{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    @media(max-width:900px){ .hero{grid-template-columns:1fr} .threecol{grid-template-columns:1fr} }
+
+    /* microacciones list */
+    .actions-list{display:flex;flex-direction:column;gap:10px}
+    .action-item{display:flex;gap:12px;align-items:flex-start}
+    .action-item .dot{width:36px;height:36px;border-radius:8px;background:linear-gradient(135deg,var(--accent),var(--accent-dark));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+
+    /* curiosidades cards (flip-like) */
+    .fact{cursor:pointer;transition:transform .18s,box-shadow .18s}
+    .fact:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(10,30,40,0.08)}
+
+    /* calculadora */
+    .calc-wrap{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+    .calc-wrap input{padding:10px;border-radius:8px;border:1px solid #e6eef4;width:140px}
+    .result{font-weight:800;color:var(--accent-dark)}
+
+    /* footer */
+    footer{margin-top:28px;padding:22px;border-radius:12px;background:linear-gradient(90deg,var(--accent-dark),var(--accent));color:#fff;text-align:center}
+
+    /* small helpers & animations */
+    .hidden{opacity:0;transform:translateY(8px);transition:opacity .45s, transform .45s}
+    .reveal{opacity:1;transform:none}
+    .center{display:flex;align-items:center;justify-content:center}
+    .share-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+    .chip{display:inline-block;padding:.25rem .6rem;border-radius:999px;background:rgba(0,0,0,0.04);font-weight:700;color:var(--accent-dark)}
+    @media(max-width:520px){ .brand h1{display:none} .nav{display:none} .hero{gap:12px} .visual{height:220px} }
+  </style>
+</head>
+<body>
+
+  <header class="wrap site-header" role="banner" aria-label="Barra superior">
+    <div class="brand" aria-hidden="false">
+      <div class="logo" aria-hidden="true">J</div>
+      <div>
+        <h1>Conciencia — Basura y Tú</h1>
+        <div style="font-size:.83rem;color:var(--muted)">Información para entender y actuar</div>
+      </div>
+    </div>
+
+    <nav class="nav" role="navigation" aria-label="Enlaces principales">
+      <a href="#problema">El problema</a>
+      <a href="#consecuencias">Consecuencias</a>
+      <a href="#acciones">Qué hacer</a>
+      <a href="#impacto">Tu impacto</a>
+      <button class="theme-toggle" id="themeToggle" aria-pressed="false" title="Cambiar tema">🌙</button>
+    </nav>
+  </header>
+
+  <main class="wrap" id="main">
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="copy">
+        <h2 id="heroTitle">No heredamos la Tierra: la tomamos prestada.</h2>
+        <p>La basura que generamos hoy impacta la biodiversidad, la salud y la calidad de vida. Aquí verás datos claros, consecuencias y microacciones que puedes aplicar desde ya.</p>
+
+        <div class="cta-row">
+          <button class="btn" onclick="document.getElementById('problema').scrollIntoView({behavior:'smooth'})">Saber más</button>
+          <button class="btn secondary" onclick="document.getElementById('acciones').scrollIntoView({behavior:'smooth'})">Microacciones</button>
+        </div>
+
+        <div style="margin-top:16px" class="grid">
+          <div class="card hidden" data-reveal>
+            <div class="muted">Basura anual (ejemplo Perú)</div>
+            <div class="stat-num" data-target="250000">0</div>
+            <div class="muted">Toneladas estimadas</div>
+          </div>
+          <div class="card hidden" data-reveal>
+            <div class="muted">Botellas plásticas usadas</div>
+            <div class="stat-num" data-target="12000000">0</div>
+            <div class="muted">Un número que crece cada año</div>
+          </div>
+          <div class="card hidden" data-reveal>
+            <div class="muted">Microacciones</div>
+            <div style="font-size:1.1rem;font-weight:700;color:var(--accent-dark)">Llevar tu botella reutilizable</div>
+            <div class="muted">Pequeñas acciones, gran efecto</div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="visual" aria-hidden="false" role="img" aria-label="Imagen de impacto ambiental">
+        <img src="https://images.unsplash.com/photo-1504600773772-4f0b31a3a87e?auto=format&fit=crop&w=1400&q=60" alt="Playa con basura antes y después" loading="lazy">
+      </aside>
+    </section>
+
+    <!-- EL PROBLEMA -->
+    <section id="problema" style="padding-top:12px" aria-labelledby="probTitle">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+        <h2 id="probTitle">El problema de la basura</h2>
+        <div class="chip">Información veraz y sencilla</div>
+      </div>
+
+      <div class="grid" style="margin-top:12px">
+        <article class="card hidden" data-reveal>
+          <h3>Datos globales</h3>
+          <p class="muted">Cada año se generan millones de toneladas de residuos en el mundo. Gran parte termina en rellenos, ríos y océanos.</p>
+          <div style="margin-top:12px" class="muted">Ej: 1 botella plástica = 400 años en degradarse.</div>
+        </article>
+
+        <article class="card hidden" data-reveal>
+          <h3>Datos del país (ejemplo)</h3>
+          <p class="muted">En nuestro país se generan toneladas de basura urbana cada año: la gestión y la separación son clave.</p>
+          <div style="margin-top:12px" class="muted">Prioriza reducir y reutilizar.</div>
+        </article>
+
+        <article class="card hidden" data-reveal>
+          <h3>Tiempos de degradación</h3>
+          <div class="timeline" aria-hidden="false">
+            <div class="item"><strong>Papel</strong><div class="bar" style="width:20%"></div><span class="muted" style="min-width:120px;text-align:right">2-6 meses</span></div>
+            <div class="item"><strong>Plástico</strong><div class="bar" style="width:60%"></div><span class="muted" style="min-width:120px;text-align:right">~400 años</span></div>
+            <div class="item"><strong>Vidrio</strong><div class="bar" style="width:90%"></div><span class="muted" style="min-width:120px;text-align:right">>1000 años</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- CONSECUENCIAS -->
+    <section id="consecuencias" aria-labelledby="consTitle" style="margin-top:18px">
+      <h2 id="consTitle">Consecuencias</h2>
+      <p class="muted" style="max-width:760px">La basura no solo ocupa espacio: afecta ecosistemas, salud y economía. Aquí tres áreas claves.</p>
+
+      <div class="threecol" style="margin-top:12px">
+        <div class="card hidden" data-reveal>
+          <img src="https://images.unsplash.com/photo-1504208434309-cb69f4fe52b0?auto=format&fit=crop&w=900&q=60" alt="Tortuga afectada por plástico" loading="lazy" style="border-radius:8px;margin-bottom:10px">
+          <h4>Naturaleza</h4>
+          <p class="muted">Animales marinos y terrestres sufren enredos y ingestión de desechos.</p>
+        </div>
+        <div class="card hidden" data-reveal>
+          <img src="https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=900&q=60" alt="Agua contaminada" loading="lazy" style="border-radius:8px;margin-bottom:10px">
+          <h4>Salud</h4>
+          <p class="muted">Contaminación del agua y suelos genera enfermedades y afecta la cadena alimentaria.</p>
+        </div>
+        <div class="card hidden" data-reveal>
+          <img src="https://images.unsplash.com/photo-1516455590571-18256e5bb9ff?auto=format&fit=crop&w=900&q=60" alt="Calle con basura" loading="lazy" style="border-radius:8px;margin-bottom:10px">
+          <h4>Sociedad</h4>
+          <p class="muted">Ciudades menos seguras y menor calidad de vida por acumulación de residuos.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUE HACER -->
+    <section id="acciones" aria-labelledby="actTitle" style="margin-top:18px">
+      <h2 id="actTitle">Qué puedes hacer (microacciones)</h2>
+      <p class="muted" style="max-width:760px">No necesitas grandes recursos. Aquí hay acciones concretas y simples para empezar hoy.</p>
+
+      <div class="grid" style="margin-top:12px">
+        <div class="card hidden" data-reveal>
+          <h4>Reducir</h4>
+          <div class="actions-list">
+            <div class="action-item"><div class="dot">1</div><div><strong>Lleva botella reutilizable</strong><div class="muted">Evitas botellas plásticas diarias.</div></div></div>
+            <div class="action-item"><div class="dot">2</div><div><strong>Evita empaques innecesarios</strong><div class="muted">Opta por productos a granel.</div></div></div>
+          </div>
+        </div>
+
+        <div class="card hidden" data-reveal>
+          <h4>Reutilizar</h4>
+          <div class="actions-list">
+            <div class="action-item"><div class="dot">3</div><div><strong>Usa bolsas de tela</strong><div class="muted">Mucho más duraderas que las plásticas.</div></div></div>
+            <div class="action-item"><div class="dot">4</div><div><strong>Repara antes de tirar</strong><div class="muted">Ropa, electrónicos y muebles pueden tener segunda vida.</div></div></div>
+          </div>
+        </div>
+
+        <div class="card hidden" data-reveal>
+          <h4>Reciclar</h4>
+          <div class="actions-list">
+            <div class="action-item"><div class="dot">5</div><div><strong>Separa en casa</strong><div class="muted">Orgánico / reciclable / rechazo.</div></div></div>
+            <div class="action-item"><div class="dot">6</div><div><strong>Infórmate sobre puntos de acopio</strong><div class="muted">No todos los materiales se reciclan igual.</div></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DATOS CURIOSOS -->
+    <section id="curiosidades" aria-labelledby="curTitle" style="margin-top:18px">
+      <h2 id="curTitle">¿Sabías que...?</h2>
+      <div class="grid" style="margin-top:12px">
+        <div class="card fact hidden" data-reveal tabindex="0" role="button" aria-pressed="false">
+          <strong>Una sola bolsa plástica</strong>
+          <p class="muted">Puede tardar entre 100 y 400 años en degradarse. Piensa antes de usarla una vez.</p>
+        </div>
+        <div class="card fact hidden" data-reveal tabindex="0" role="button" aria-pressed="false">
+          <strong>Los microplásticos</strong>
+          <p class="muted">Están en agua, sedimentos y hasta en algunos alimentos. Reducir plásticos evita su difusión.</p>
+        </div>
+        <div class="card fact hidden" data-reveal tabindex="0" role="button" aria-pressed="false">
+          <strong>Reciclar no basta</strong>
+          <p class="muted">La prevención (reducir) es la medida más efectiva para disminuir residuos.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TU IMPACTO - CALCULADORA -->
+    <section id="impacto" aria-labelledby="impTitle" style="margin-top:18px;padding-bottom:12px">
+      <h2 id="impTitle">Calcula tu impacto</h2>
+      <p class="muted" style="max-width:760px">Introduce cuántas botellas plásticas reciclas por semana para ver el ahorro aproximado anual (estimación illustrative).</p>
+
+      <div class="card" style="margin-top:12px;display:flex;flex-direction:column;gap:12px;align-items:flex-start">
+        <div class="calc-wrap" role="form" aria-label="Calculadora de impacto">
+          <label for="b_week" class="muted">Botellas recicladas por semana</label>
+          <input id="b_week" type="number" min="0" value="0" aria-describedby="calcHelp" />
+          <button class="btn" id="calcBtn">Calcular</button>
+          <div id="calcResult" class="result muted" aria-live="polite"></div>
+        </div>
+        <div id="calcHelp" class="muted">Estimación: 1 botella reciclada ≈ 0.5 L de agua ahorrada (valor ilustrativo).</div>
+      </div>
+    </section>
+
+    <!-- INSPIRACION -->
+    <section id="inspiracion" style="margin-top:18px">
+      <h2>Inspiración</h2>
+      <p class="muted">Pequeñas historias y motivos para seguir haciendo lo correcto.</p>
+      <div class="grid" style="margin-top:12px">
+        <div class="card hidden" data-reveal><strong>"Pequeñas acciones, grandes cambios"</strong><p class="muted">— Anónimo</p></div>
+        <div class="card hidden" data-reveal><strong>"Cuida lo que amas"</strong><p class="muted">— Mensaje simple para reflexionar</p></div>
+        <div class="card hidden" data-reveal><strong>"Hoy tú puedes marcar la diferencia"</strong><p class="muted">— Empieza ahora</p></div>
+      </div>
+    </section>
+
+    <!-- SHARE -->
+    <section style="margin-top:18px">
+      <div class="card center">
+        <div style="max-width:720px">
+          <h3>Comparte este mensaje</h3>
+          <p class="muted">Si te impactó la información, compártela para que más personas sepan y actúen.</p>
+          <div class="share-row" role="group" aria-label="Compartir en redes">
+            <button class="btn" onclick="share('twitter')">Compartir en Twitter</button>
+            <button class="btn secondary" onclick="share('facebook')">Compartir en Facebook</button>
+            <button class="btn" onclick="copyLink()">Copiar enlace</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="wrap" role="contentinfo">
+    <div style="max-width:var(--maxw);margin:0 auto;padding:18px;border-radius:10px;background:linear-gradient(90deg,var(--accent-dark),var(--accent));color:white;text-align:center">
+      <div style="font-weight:700;font-size:1.05rem">Conciencia — Basura y Tú</div>
+      <div style="margin-top:6px">“Conciencia hoy, futuro mañana”</div>
+      <div style="margin-top:10px" class="muted" aria-hidden="true">© 2025 — Esta página es informativa y busca educar.</div>
+    </div>
+  </footer>
+
+<script>
+  // THEME
+  const themeToggle = document.getElementById('themeToggle');
+  const savedTheme = localStorage.getItem('conciencia_theme') || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  if(savedTheme === 'dark') document.documentElement.setAttribute('data-theme','dark');
+  themeToggle.addEventListener('click', () => {
+    const cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+    const next = cur === 'dark' ? 'light' : 'dark';
+    if(next === 'dark') document.documentElement.setAttribute('data-theme','dark'); else document.documentElement.removeAttribute('data-theme');
+    localStorage.setItem('conciencia_theme', next);
+    themeToggle.setAttribute('aria-pressed', next === 'dark');
+    themeToggle.textContent = next === 'dark' ? '☀️' : '🌙';
+  });
+  themeToggle.textContent = document.documentElement.getAttribute('data-theme') === 'dark' ? '☀️' : '🌙';
+
+  // COUNTERS animation
+  function animateCounters(){
+    document.querySelectorAll('[data-target]').forEach(el=>{
+      const target = Number(el.dataset.target) || 0;
+      let cur = 0;
+      const step = Math.max(1, Math.round(target / 80));
+      const id = setInterval(()=> {
+        cur += step;
+        if(cur >= target){ el.textContent = Intl.NumberFormat().format(target); clearInterval(id); }
+        else el.textContent = Intl.NumberFormat().format(cur);
+      }, 18);
+    });
+  }
+
+  // Reveal on scroll
+  const observer = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        entry.target.classList.add('reveal');
+        entry.target.classList.remove('hidden');
+        if(entry.target.matches('[data-target]') || entry.target.querySelector('[data-target]')) animateCounters();
+      }
+    });
+  }, {threshold:0.12});
+  document.querySelectorAll('[data-reveal], .hidden').forEach(el => observer.observe(el));
+
+  // Calculadora simplificada
+  document.getElementById('calcBtn').addEventListener('click', ()=>{
+    const bottlesWeek = Math.max(0, Number(document.getElementById('b_week').value || 0));
+    // supuestos ilustrativos:
+    const weeks = 52;
+    const bottlesYear = bottlesWeek * weeks;
+    const waterSavedPerBottle = 0.5; // litros (valor ilustrativo)
+    const litersSaved = +(bottlesYear * waterSavedPerBottle).toFixed(0);
+    const resultEl = document.getElementById('calcResult');
+    resultEl.textContent = `Año estimado: ${Intl.NumberFormat().format(bottlesYear)} botellas → ~${Intl.NumberFormat().format(litersSaved)} L de agua ahorrados`;
+  });
+
+  // Share helpers
+  function share(platform){
+    const url = encodeURIComponent(location.href);
+    const text = encodeURIComponent('Entérate: la basura nos afecta. Infórmate y actúa. #Conciencia');
+    let shareUrl = '';
+    if(platform === 'twitter') shareUrl = `https://twitter.com/intent/tweet?url=${url}&text=${text}`;
+    if(platform === 'facebook') shareUrl = `https://www.facebook.com/sharer/sharer.php?u=${url}`;
+    window.open(shareUrl, '_blank', 'noopener');
+  }
+  function copyLink(){
+    navigator.clipboard?.writeText(location.href).then(()=> alert('Enlace copiado al portapapeles'));
+  }
+
+  // Make fact cards keyboard accessible (toggle aria-pressed)
+  document.querySelectorAll('.fact').forEach(card=>{
+    card.addEventListener('click', ()=> toggleFact(card));
+    card.addEventListener('keydown', e=>{ if(e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleFact(card); } });
+  });
+  function toggleFact(card){
+    const pressed = card.getAttribute('aria-pressed') === 'true';
+    card.setAttribute('aria-pressed', (!pressed).toString());
+    // small visual feedback
+    card.style.background = !pressed ? 'linear-gradient(90deg,#f0fff4,#e6fff0)' : '';
+  }
+
+  // initial quick reveal for top cards
+  document.querySelectorAll('.card').forEach((c,i)=> setTimeout(()=> c.classList.add('reveal'), 100*i));
+
+</script>
+</body>
+</html>

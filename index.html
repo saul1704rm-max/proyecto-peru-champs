@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Conciencia — Artículos</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:#fefefe; --card:#ffffff; --text:#222; --muted:#666;
+      --accent:#ffb300; --accent-dark:#ff6f00; --radius:12px;
+    }
+    [data-theme="dark"] {
+      --bg:#1d1d1d; --card:#2a2a2a; --text:#eee; --muted:#aaa;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body {
+      font-family:'Poppins',sans-serif;
+      background:var(--bg); color:var(--text); line-height:1.5;
+      transition:background .3s,color .3s;
+    }
+    header {
+      padding:20px; text-align:center;
+      background:linear-gradient(90deg,var(--accent-dark),var(--accent));
+      color:#fff; position:sticky; top:0; z-index:100;
+    }
+    header h1 { margin:0; font-size:1.6rem; }
+    .search-box {
+      margin:16px auto; max-width:500px;
+      display:flex; gap:8px;
+    }
+    .search-box input {
+      flex:1; padding:10px; border-radius:var(--radius);
+      border:1px solid #ccc; font-size:1rem;
+    }
+    .search-box button {
+      padding:10px 14px; border:none; border-radius:var(--radius);
+      background:var(--accent); color:#fff; font-weight:600; cursor:pointer;
+    }
+    .articles {
+      max-width:1000px; margin:20px auto; display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:20px;
+      padding:0 16px;
+    }
+    .card {
+      background:var(--card); border-radius:var(--radius); padding:16px;
+      box-shadow:0 6px 16px rgba(0,0,0,0.08); transition:transform .2s;
+    }
+    .card:hover { transform:translateY(-4px); }
+    .card h2 { font-size:1.3rem; margin-bottom:8px; }
+    .card p { color:var(--muted); font-size:.95rem; margin-bottom:12px; }
+    .card a {
+      display:inline-block; padding:8px 12px; border-radius:999px;
+      background:var(--accent); color:#fff; font-weight:600;
+      text-decoration:none; font-size:.9rem;
+    }
+    footer {
+      text-align:center; padding:20px; margin-top:30px;
+      background:linear-gradient(90deg,var(--accent-dark),var(--accent));
+      color:#fff; border-radius:12px 12px 0 0;
+    }
+    .theme-toggle {
+      position:fixed; bottom:20px; right:20px; padding:10px;
+      border:none; border-radius:50%; font-size:1.2rem; cursor:pointer;
+      background:var(--accent); color:#fff; box-shadow:0 4px 10px rgba(0,0,0,.3);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Conciencia — Artículos</h1>
+  <div class="search-box">
+    <input type="text" id="search" placeholder="Buscar artículos...">
+    <button onclick="document.getElementById('search').value='' ; filtrar()">✖</button>
+  </div>
+</header>
+
+<main class="articles" id="articles">
+  <div class="card" data-title="bosques">
+    <h2>🌳 Bosques</h2>
+    <p>La importancia de conservar los bosques para mantener el equilibrio ecológico y el aire limpio.</p>
+    <a href="bosques.html">Leer más</a>
+  </div>
+  <div class="card" data-title="residuos">
+    <h2>♻️ Residuos</h2>
+    <p>Cómo reducir, reutilizar y reciclar para disminuir el impacto ambiental de la basura.</p>
+    <a href="residuos.html">Leer más</a>
+  </div>
+  <div class="card" data-title="agua">
+    <h2>💧 Agua</h2>
+    <p>El agua es un recurso vital y limitado, descubre cómo cuidarla en tu vida diaria.</p>
+    <a href="agua.html">Leer más</a>
+  </div>
+  <div class="card" data-title="energia">
+    <h2>⚡ Energía</h2>
+    <p>Eficiencia energética, consumo responsable y energías limpias para un futuro sostenible.</p>
+    <a href="energia.html">Leer más</a>
+  </div>
+  <div class="card" data-title="basura">
+    <h2>🗑️ Basura</h2>
+    <p>El impacto de los desechos en el ambiente y qué podemos hacer para reducirlos.</p>
+    <a href="basura.html">Leer más</a>
+  </div>
+</main>
+
+<footer>
+  © 2025 Conciencia — Todos los derechos reservados
+</footer>
+
+<button class="theme-toggle" id="themeToggle">🌙</button>
+
+<script>
+  // Filtro de búsqueda
+  const searchInput = document.getElementById('search');
+  searchInput.addEventListener('input', filtrar);
+  function filtrar() {
+    const q = searchInput.value.toLowerCase();
+    document.querySelectorAll('.card').forEach(c=>{
+      c.style.display = c.dataset.title.includes(q) ? 'block' : 'none';
+    });
+  }
+
+  // Tema oscuro/claro
+  const toggle = document.getElementById('themeToggle');
+  toggle.addEventListener('click', ()=>{
+    const dark = document.documentElement.getAttribute('data-theme')==='dark';
+    if(dark){
+      document.documentElement.removeAttribute('data-theme');
+      toggle.textContent='🌙';
+    } else {
+      document.documentElement.setAttribute('data-theme','dark');
+      toggle.textContent='☀️';
+    }
+  });
+</script>
+
+</body>
+</html>
